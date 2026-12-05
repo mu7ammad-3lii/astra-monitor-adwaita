@@ -44,7 +44,7 @@ export default GObject.registerClass(
             super.setStyle();
 
             this.colors = [
-                Config.get_string('processor-header-bars-color1') ?? 'rgba(29,172,214,1.0)',
+                Config.get_string('processor-header-bars-color1') ?? 'rgba(233,84,32,1.0)',
                 Config.get_string('processor-header-bars-color2') ?? 'rgba(214,29,29,1.0)',
             ];
         }

@@ -302,7 +302,7 @@
       <description>Show a graph of the CPU percentage through time</description>
     </key>
     <key name="processor-header-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Graph Color 1</summary>
       <description>Main color for processor history graph</description>
     </key>
@@ -333,7 +333,7 @@
       <description>Show realtime bars of each CPU core</description>
     </key>
     <key name="processor-header-bars-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Bars Color 1</summary>
       <description>Main color for processor realtime bars</description>
     </key>
@@ -449,7 +449,7 @@
       <description>Show realtime bar of GPU Activity usage</description>
     </key>
     <key name="gpu-header-activity-bar-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>GPU Activity Bar Color 1</summary>
       <description>Main color for gpu realtime bar</description>
     </key>
@@ -459,7 +459,7 @@
       <description>Show a graph of the GPU activity percentage through time</description>
     </key>
     <key name="gpu-header-activity-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Activity Graph Color 1</summary>
       <description>Main color for gpu history graph</description>
     </key>
@@ -486,7 +486,7 @@
       <description>Show realtime bar of GPU Memory usage</description>
     </key>
     <key name="gpu-header-memory-bar-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>GPU Memory Bar Color 1</summary>
       <description>Main color for gpu memory bar</description>
     </key>
@@ -496,7 +496,7 @@
       <description>Show a graph of the GPU memory percentage through time</description>
     </key>
     <key name="gpu-header-memory-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Memory Graph Color 1</summary>
       <description>Main color for gpu memory history graph</description>
     </key>
@@ -646,12 +646,12 @@
       <description>Show a graph of the memory percentage through time</description>
     </key>
     <key name="memory-header-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Graph Color 1</summary>
       <description>Main color for memory history graph</description>
     </key>
     <key name="memory-header-graph-color2" type="s">
-      <default>'rgba(29,172,214,0.3)'</default>
+      <default>'rgba(233,84,32,0.32)'</default>
       <summary>Graph Color 2</summary>
       <description>Secondary color for memory history graph</description>
     </key>
@@ -672,12 +672,12 @@
       <description>Show realtime bar of memory usage</description>
     </key>
     <key name="memory-header-bars-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Bars Color 1</summary>
       <description>Main color for memory realtime bars</description>
     </key>
     <key name="memory-header-bars-color2" type="s">
-      <default>'rgba(29,172,214,0.3)'</default>
+      <default>'rgba(233,84,32,0.32)'</default>
       <summary>Bars Color 2</summary>
       <description>Secondary color for memory realtime bars</description>
     </key>
@@ -714,7 +714,7 @@
       <description>Color the graph with categories</description>
     </key>
     <key name="memory-menu-swap-color" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Swap Bar Color 1</summary>
       <description>Main color for swap bar</description>
     </key>
@@ -842,7 +842,7 @@
       <description>Show realtime bar of storage usage</description>
     </key>
     <key name="storage-header-bars-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Bar Color 1</summary>
       <description>Main color for storage usage bar</description>
     </key>
@@ -852,7 +852,7 @@
       <description>Show realtime bar of IO</description>
     </key>
     <key name="storage-header-io-bars-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>IO Bar Color 1</summary>
       <description>Main color for storage io bars</description>
     </key>
@@ -867,7 +867,7 @@
       <description>Show a graph of the storage IO through time</description>
     </key>
     <key name="storage-header-io-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>IO Graph Color 1</summary>
       <description>Main color for storage io graph</description>
     </key>
@@ -932,7 +932,7 @@
     </key>
     
     <key name="storage-menu-arrow-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Arrow Color 1</summary>
       <description>Main color for storage IO arrows</description>
     </key>
@@ -942,7 +942,7 @@
       <description>Secondary color for storage IO arrows</description>
     </key>
     <key name="storage-menu-device-color" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Device Usage Bar Color</summary>
       <description>Main color for storage usage bars</description>
     </key>
@@ -1036,7 +1036,7 @@
       <description>Show realtime bar of network usage</description>
     </key>
     <key name="network-header-io-bars-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>IO Bar Color 1</summary>
       <description>Main color for storage io bars</description>
     </key>
@@ -1051,7 +1051,7 @@
       <description>Show a graph of the network IO through time</description>
     </key>
     <key name="network-header-io-graph-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>IO Graph Color 1</summary>
       <description>Main color for network io graph</description>
     </key>
@@ -1101,7 +1101,7 @@
     </key>
     
     <key name="network-menu-arrow-color1" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>Arrow Color 1</summary>
       <description>Main color for network IO arrows</description>
     </key>
@@ -1328,7 +1328,7 @@
       <description>Show the GPU usage</description>
     </key>
     <key name="processor-menu-gpu-color" type="s">
-      <default>'rgba(29,172,214,1.0)'</default>
+      <default>'rgba(233,84,32,1.0)'</default>
       <summary>GPU Bars Color 1</summary>
       <description>Main color for GPU bars</description>
     </key>

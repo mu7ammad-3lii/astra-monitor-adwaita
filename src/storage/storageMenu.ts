@@ -1342,7 +1342,7 @@ export default class StorageMenu extends MenuBase {
                                 );
                                 const readColor =
                                     Config.get_string('storage-menu-arrow-color1') ??
-                                    'rgba(29,172,214,1.0)';
+                                    'rgba(233,84,32,1.0)';
                                 device.readActivityIcon.style = `color:${readColor};`;
                             } else {
                                 device.readValueLabel.text = '-';
@@ -1461,7 +1461,7 @@ export default class StorageMenu extends MenuBase {
                         if(read > 0) {
                             const readColor =
                                 Config.get_string('storage-menu-arrow-color1') ??
-                                'rgba(29,172,214,1.0)';
+                                'rgba(233,84,32,1.0)';
                             this.topProcesses.labels[i].read.icon.style = `color:${readColor};`;
                             this.topProcesses.labels[i].read.value.text = Utils.formatBytesPerSec(
                                 read,
@@ -1506,7 +1506,7 @@ export default class StorageMenu extends MenuBase {
                             if(read > 0) {
                                 const readColor =
                                     Config.get_string('storage-menu-arrow-color1') ??
-                                    'rgba(29,172,214,1.0)';
+                                    'rgba(233,84,32,1.0)';
                                 popupElement.read.icon.style = `color:${readColor};`;
                                 popupElement.read.value.text = Utils.formatBytesPerSec(
                                     read,

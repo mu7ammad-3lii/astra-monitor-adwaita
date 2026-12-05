@@ -60,11 +60,11 @@ export default GObject.registerClass(
             this.colors = [
                 Utils.parseRGBA(
                     Config.get_string('memory-header-graph-color1'),
-                    'rgba(29,172,214,1.0)'
+                    'rgba(233,84,32,1.0)'
                 ),
                 Utils.parseRGBA(
                     Config.get_string('memory-header-graph-color2'),
-                    'rgba(29,172,214,0.3)'
+                    'rgba(233,84,32,0.32)'
                 ),
             ];
 

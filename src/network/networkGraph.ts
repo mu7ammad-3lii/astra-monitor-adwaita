@@ -65,7 +65,7 @@ export default GObject.registerClass(
             this.colors = [
                 Utils.parseRGBA(
                     Config.get_string('network-header-io-graph-color1'),
-                    'rgba(29,172,214,1.0)'
+                    'rgba(233,84,32,1.0)'
                 ),
                 Utils.parseRGBA(
                     Config.get_string('network-header-io-graph-color2'),

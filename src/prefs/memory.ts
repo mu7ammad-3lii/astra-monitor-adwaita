@@ -332,7 +332,7 @@ export default class Memory {
             },
             'memory-header-graph-color1',
             graphSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSwitchRow(
             { title: _('History Graph Breakdown'), tabs: 1 },
@@ -347,7 +347,7 @@ export default class Memory {
             },
             'memory-header-graph-color2',
             graphSection,
-            'rgba(29,172,214,0.3)'
+            'rgba(233,84,32,0.32)'
         );
         PrefsUtils.addSpinRow(
             { title: _('History Graph Width'), tabs: 1 },
@@ -376,7 +376,7 @@ export default class Memory {
             },
             'memory-header-bars-color1',
             barsSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSwitchRow(
             { title: _('Realtime Bar Breakdown'), tabs: 1 },
@@ -391,7 +391,7 @@ export default class Memory {
             },
             'memory-header-bars-color2',
             barsSection,
-            'rgba(29,172,214,0.3)'
+            'rgba(233,84,32,0.32)'
         );
         headerPage.add(group);
 
@@ -444,7 +444,7 @@ export default class Memory {
             },
             'memory-menu-swap-color',
             swapSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
 
         menuPage.add(group);

@@ -392,7 +392,7 @@ export default class Storage {
             },
             'storage-header-bars-color1',
             mainDiskSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
 
         PrefsUtils.addLabelRow({ title: _('Usage Percentage'), tabs: 1 }, '', mainDiskSection);
@@ -472,7 +472,7 @@ export default class Storage {
             },
             'storage-header-io-bars-color1',
             ioSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {
@@ -499,7 +499,7 @@ export default class Storage {
             },
             'storage-header-io-graph-color1',
             ioSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {
@@ -606,7 +606,7 @@ export default class Storage {
             },
             'storage-menu-arrow-color1',
             ioArrows,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {
@@ -627,7 +627,7 @@ export default class Storage {
             },
             'storage-menu-device-color',
             devicesSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
 
         menuPage.add(group);

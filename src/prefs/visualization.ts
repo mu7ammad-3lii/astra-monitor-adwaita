@@ -131,7 +131,7 @@ export default class Visualization {
                 if(color) this.setAllColors(color, ColorCategory.MAIN);
             },
             themeSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {

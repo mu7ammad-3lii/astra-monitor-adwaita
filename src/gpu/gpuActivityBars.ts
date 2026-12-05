@@ -50,7 +50,7 @@ export default GObject.registerClass(
             super.setStyle();
 
             this.colors = [
-                Config.get_string('gpu-header-activity-bar-color1') ?? 'rgba(29,172,214,1.0)',
+                Config.get_string('gpu-header-activity-bar-color1') ?? 'rgba(233,84,32,1.0)',
             ];
         }
 

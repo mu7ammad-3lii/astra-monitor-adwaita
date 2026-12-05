@@ -44,37 +44,20 @@ _**Check the [COMPARISON.md](./COMPARISON.md) file for a detailed comparative an
 
 ### Screenshots:
 
-_**NOTE**: The screenshots below are from an outdated version of the extension and may not reflect the current release._
-
-#### High Customization Level
+#### Smoked Glass & Ubuntu Orange Menus
 
 <p align="center">
-    Example 1:<br>
-    <img src="./screenshots/screenshot1.jpg" width="869px" alt="Screenshot1" /><br>
-    Example 2:<br>
-    <img src="./screenshots/screenshot2.jpg" width="897px" alt="Screenshot2" /><br>
-    Example 3:<br>
-    <img src="./screenshots/screenshot3.jpg" width="296px" alt="Screenshot3" />
+    <img src="./screenshots/cpu-menu.png" height="420px" alt="CPU Menu" />
+    <img src="./screenshots/memory-menu.png" height="420px" alt="Memory Menu" />
+    <img src="./screenshots/storage-menu.png" height="420px" alt="Storage Menu" />
+    <img src="./screenshots/network-menu.png" height="420px" alt="Network Menu" />
 </p>
 
-#### Rich Menu Information
+#### Detailed Hover Popups
 
 <p align="center">
-    <img src="./screenshots/screenshot9.jpg" height="500px" alt="Screenshot9" />
-    <img src="./screenshots/screenshot10.jpg" height="500px" alt="Screenshot10" />
-    <img src="./screenshots/screenshot11.jpg" height="500px" alt="Screenshot11" />
-</p>
-
-#### Detailed Resource Information
-
-<p align="center">
-    <img src="./screenshots/screenshot4.jpg" height="250px" alt="Screenshot4">
-    <img src="./screenshots/screenshot5.jpg" height="250px" alt="Screenshot5">
-    <img src="./screenshots/screenshot7.jpg" height="250px" alt="Screenshot7">
-</p>
-<p align="center">
-    <img src="./screenshots/screenshot6.jpg" height="250px" alt="Screenshot6">
-    <img src="./screenshots/screenshot8.jpg" height="250px" alt="Screenshot8">
+    <img src="./screenshots/cpu-info-popup.png" height="420px" alt="CPU Info Popup" />
+    <img src="./screenshots/memory-raw-popup.png" height="420px" alt="Memory Usage Raw Info Popup" />
 </p>
 
 # Roadmap

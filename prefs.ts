@@ -136,8 +136,8 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
 
             AstraMonitorPrefs.addCss(`
                 .am-active {
-                    background-color: rgba(53, 132, 228, 0.20);
-                    color: #62a0ea;
+                    background-color: alpha(@accent_bg_color, 0.18);
+                    color: @accent_color;
                     border-radius: 8px;
                     font-weight: 600;
                 }

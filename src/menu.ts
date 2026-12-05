@@ -23,6 +23,7 @@ import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import Mtk from 'gi://Mtk';
 import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -35,6 +36,25 @@ import ShellCompat from './utils/shellCompat.js';
 import Grid from './grid.js';
 import Config from './config.js';
 import Monitor from './monitor.js';
+
+type AccentPalette = {
+    rgb: string;
+    lightRgb: string;
+    lightHex: string;
+    darkHex: string;
+};
+
+const ACCENT_PALETTES: Record<string, AccentPalette> = {
+    blue: { rgb: '53, 132, 228', lightRgb: '98, 160, 234', lightHex: '#99c1f1', darkHex: '#1c71d8' },
+    teal: { rgb: '33, 144, 164', lightRgb: '79, 193, 211', lightHex: '#8fe3ef', darkHex: '#187587' },
+    green: { rgb: '58, 148, 74', lightRgb: '87, 227, 137', lightHex: '#8ff0a4', darkHex: '#26a269' },
+    yellow: { rgb: '200, 136, 0', lightRgb: '246, 211, 45', lightHex: '#f9f06b', darkHex: '#9c6800' },
+    orange: { rgb: '233, 84, 32', lightRgb: '255, 143, 94', lightHex: '#ffbe6f', darkHex: '#c64600' },
+    red: { rgb: '230, 45, 66', lightRgb: '246, 97, 81', lightHex: '#ff8a80', darkHex: '#c01c28' },
+    pink: { rgb: '213, 97, 153', lightRgb: '235, 132, 181', lightHex: '#f8a5cb', darkHex: '#b43c78' },
+    purple: { rgb: '145, 65, 172', lightRgb: '192, 97, 203', lightHex: '#dc8add', darkHex: '#613583' },
+    slate: { rgb: '111, 131, 150', lightRgb: '154, 173, 191', lightHex: '#c0cfdd', darkHex: '#506478' },
+};
 
 type MenuProps = {
     name?: string;
@@ -88,6 +108,8 @@ export default class MenuBase extends PopupMenu.PopupMenu {
     private lifecycleGeneration: number = 0;
     private openLifecycleGeneration: number = 0;
     private lifecycleActive: boolean = false;
+    private interfaceSettings?: Gio.Settings;
+    private accentChangedId?: number;
 
     constructor(sourceActor: St.Widget, arrowAlignment: number, params: MenuProps = {}) {
         super(sourceActor, arrowAlignment, params.arrowSide ?? MenuBase.openingSide);
@@ -138,8 +160,33 @@ export default class MenuBase extends PopupMenu.PopupMenu {
             this.actor.hide();
         }
 
+        this.initAccentListener();
         this.updateThemeClass();
         Config.connect(this, 'changed::theme-style', this.updateThemeClass.bind(this));
+    }
+
+    private initAccentListener() {
+        try {
+            const schemaSource = Gio.SettingsSchemaSource.get_default();
+            const schema = schemaSource?.lookup('org.gnome.desktop.interface', true);
+            if(schema && schema.has_key('accent-color')) {
+                this.interfaceSettings = new Gio.Settings({ schema: 'org.gnome.desktop.interface' });
+                this.accentChangedId = this.interfaceSettings.connect('changed::accent-color', () => {
+                    this.updateThemeClass();
+                });
+            }
+        } catch(e) {
+            /* fallback to default accent */
+        }
+    }
+
+    private getAccentPalette(): AccentPalette {
+        try {
+            const accent = this.interfaceSettings?.get_string('accent-color') ?? 'blue';
+            return ACCENT_PALETTES[accent] ?? ACCENT_PALETTES.blue;
+        } catch(e) {
+            return ACCENT_PALETTES.blue;
+        }
     }
 
     private updateThemeClass() {
@@ -153,6 +200,44 @@ export default class MenuBase extends PopupMenu.PopupMenu {
             this.grid?.add_style_class_name('astra-monitor-theme-dark');
             this.actor?.remove_style_class_name('astra-monitor-popup-menu-light');
             this.actor?.add_style_class_name('astra-monitor-popup-menu-dark');
+        }
+        this.applyAccentTheme();
+    }
+
+    private applyAccentTheme() {
+        const accent = this.getAccentPalette();
+        const isLight = Utils.themeStyle === 'light';
+
+        if(this.box) {
+            this.box.style = isLight
+                ? `background-color: rgba(248, 248, 250, 0.92); border: 1px solid rgba(${accent.rgb}, 0.28); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);`
+                : `background-color: rgba(24, 24, 28, 0.90); border: 1px solid rgba(${accent.lightRgb}, 0.30); border-radius: 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);`;
+        }
+
+        if(this.grid) {
+            const cardStyle = isLight
+                ? `background-color: rgba(0, 0, 0, 0.035); border: 1px solid rgba(${accent.rgb}, 0.18); border-radius: 12px;`
+                : `background-color: rgba(255, 255, 255, 0.055); border: 1px solid rgba(${accent.lightRgb}, 0.18); border-radius: 12px;`;
+            const headerStyle = `color: ${isLight ? accent.darkHex : accent.lightHex};`;
+
+            for(const child of this.grid.get_children()) {
+                if((child as any).has_style_class_name?.('astra-monitor-menu-subgrid')) {
+                    (child as St.Widget).style = cardStyle;
+                }
+            }
+            this.applyHeaderAccentRecursive(this.grid, headerStyle);
+        }
+
+        if(this.utilityBox) {
+            const btnStyle = isLight
+                ? `background-color: rgba(${accent.rgb}, 0.16); border: 1px solid rgba(${accent.rgb}, 0.28);`
+                : `background-color: rgba(${accent.rgb}, 0.20); border: 1px solid rgba(${accent.lightRgb}, 0.30);`;
+
+            for(const child of this.utilityBox.get_children()) {
+                if(child instanceof St.Button) {
+                    child.style = btnStyle;
+                }
+            }
         }
     }
 
@@ -179,8 +264,23 @@ export default class MenuBase extends PopupMenu.PopupMenu {
         return { width: geometry.width, height: geometry.height };
     }
 
+    private applyHeaderAccentRecursive(actor: Clutter.Actor, headerStyle: string) {
+        if((actor as any).has_style_class_name?.('astra-monitor-menu-header-centered')) {
+            (actor as St.Widget).style = headerStyle;
+        }
+        for(const child of actor.get_children()) {
+            this.applyHeaderAccentRecursive(child, headerStyle);
+        }
+    }
+
     addMenuSection(text: string, add: boolean = true, newLine: boolean = false): St.Label {
-        const label = new St.Label({ text, styleClass: 'astra-monitor-menu-header-centered' });
+        const accent = this.getAccentPalette();
+        const isLight = Utils.themeStyle === 'light';
+        const label = new St.Label({
+            text,
+            styleClass: 'astra-monitor-menu-header-centered',
+            style: `color: ${isLight ? accent.darkHex : accent.lightHex};`,
+        });
         if(add) {
             if(newLine) this.grid.newLine();
             this.addToMenu(label, this.grid.getNumCols());
@@ -366,9 +466,10 @@ export default class MenuBase extends PopupMenu.PopupMenu {
     }
 
     get selectionStyle(): string {
+        const accent = this.getAccentPalette();
         if(Utils.themeStyle === 'light')
-            return 'background-color:rgba(53,132,228,0.16);border:1px solid rgba(53,132,228,0.32);border-radius:8px;';
-        return 'background-color:rgba(53,132,228,0.24);border:1px solid rgba(98,160,234,0.36);border-radius:8px;';
+            return `background-color:rgba(${accent.rgb},0.16);border:1px solid rgba(${accent.rgb},0.32);border-radius:8px;`;
+        return `background-color:rgba(${accent.rgb},0.24);border:1px solid rgba(${accent.lightRgb},0.36);border-radius:8px;`;
     }
 
     addUtilityButtons(category?: string, addButtons?: (box: St.BoxLayout) => void) {
@@ -433,6 +534,7 @@ export default class MenuBase extends PopupMenu.PopupMenu {
         this.utilityBox.add_child(this.preferencesButton);
 
         this.addToMenu(this.utilityBox, this.grid.getNumCols());
+        this.applyAccentTheme();
     }
 
     queueOpenLifecycle() {
@@ -463,6 +565,7 @@ export default class MenuBase extends PopupMenu.PopupMenu {
 
         this.lifecycleActive = true;
         this.openLifecycleGeneration = generation;
+        this.applyAccentTheme();
 
         try {
             this.onOpen().catch(e => {
@@ -672,6 +775,11 @@ export default class MenuBase extends PopupMenu.PopupMenu {
 
     override destroy(): void {
         this.close(AnimationUtils.getMenuParams(false));
+        if(this.interfaceSettings && this.accentChangedId !== undefined) {
+            this.interfaceSettings.disconnect(this.accentChangedId);
+            this.accentChangedId = undefined;
+        }
+        this.interfaceSettings = undefined;
         Config.clear(this);
         Signal.clear(this);
         Signal.clear(this.systemMonitorButton);

@@ -364,7 +364,7 @@ export default class Network {
             },
             'network-header-io-bars-color1',
             ioSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {
@@ -391,7 +391,7 @@ export default class Network {
             },
             'network-header-io-graph-color1',
             ioSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {
@@ -505,7 +505,7 @@ export default class Network {
             },
             'network-menu-arrow-color1',
             ioArrows,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addColorRow(
             {

@@ -2363,7 +2363,7 @@ export default class NetworkMenu extends MenuBase {
                             );
                             const uploadColor =
                                 Config.get_string('network-menu-arrow-color1') ??
-                                'rgba(29,172,214,1.0)';
+                                'rgba(233,84,32,1.0)';
                             device.uploadActivityIcon.style = `color:${uploadColor};`;
                         } else {
                             device.uploadValueLabel.text = '-';
@@ -2511,7 +2511,7 @@ export default class NetworkMenu extends MenuBase {
                         if(upload > 0) {
                             const uploadColor =
                                 Config.get_string('network-menu-arrow-color1') ??
-                                'rgba(29,172,214,1.0)';
+                                'rgba(233,84,32,1.0)';
                             this.topProcesses.labels[i].upload.icon.style = `color:${uploadColor};`;
                             this.topProcesses.labels[i].upload.value.text = Utils.formatBytesPerSec(
                                 upload,
@@ -2554,7 +2554,7 @@ export default class NetworkMenu extends MenuBase {
                             if(upload > 0) {
                                 const uploadColor =
                                     Config.get_string('network-menu-arrow-color1') ??
-                                    'rgba(29,172,214,1.0)';
+                                    'rgba(233,84,32,1.0)';
                                 popupElement.upload.icon.style = `color:${uploadColor};`;
                                 popupElement.upload.value.text = Utils.formatBytesPerSec(
                                     upload,

@@ -342,7 +342,7 @@ export default class Gpu {
             },
             'gpu-header-activity-graph-color1',
             activityGraphSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSpinRow(
             { title: _('History Graph Width'), tabs: 1 },
@@ -371,7 +371,7 @@ export default class Gpu {
             },
             'gpu-header-activity-bar-color1',
             activityBarsSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
 
         const memoryPercentageSection = PrefsUtils.addExpanderRow(
@@ -415,7 +415,7 @@ export default class Gpu {
             },
             'gpu-header-memory-graph-color1',
             memoryGraphSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSpinRow(
             { title: _('History Graph Width'), tabs: 1 },
@@ -444,7 +444,7 @@ export default class Gpu {
             },
             'gpu-header-memory-bar-color1',
             memoryBarsSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
 
         /* Tooltip */

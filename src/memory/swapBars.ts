@@ -43,7 +43,7 @@ export default GObject.registerClass(
         override setStyle() {
             super.setStyle();
 
-            this.colors = [Config.get_string('memory-menu-swap-color') ?? 'rgba(29,172,214,1.0)'];
+            this.colors = [Config.get_string('memory-menu-swap-color') ?? 'rgba(233,84,32,1.0)'];
         }
 
         setUsage(usage: SwapUsage | null) {

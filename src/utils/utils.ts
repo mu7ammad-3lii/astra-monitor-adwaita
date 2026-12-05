@@ -2805,11 +2805,11 @@ export default class Utils {
         //Fix default secondary color in memory bar (v15 => v16)
         const graphColor2 = Config.get_string('memory-header-graph-color2');
         if(graphColor2 === 'rgba(214,29,29,1.0)') {
-            Config.set('memory-header-graph-color2', 'rgba(29,172,214,0.3)', 'string');
+            Config.set('memory-header-graph-color2', 'rgba(233,84,32,0.32)', 'string');
         }
         const barsColor2 = Config.get_string('memory-header-bars-color2');
         if(barsColor2 === 'rgba(214,29,29,1.0)') {
-            Config.set('memory-header-bars-color2', 'rgba(29,172,214,0.3)', 'string');
+            Config.set('memory-header-bars-color2', 'rgba(233,84,32,0.32)', 'string');
         }
 
         //Fix GPU moved from processor (v19 => v20)

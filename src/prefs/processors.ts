@@ -315,7 +315,7 @@ export default class Processors {
             },
             'processor-header-graph-color1',
             graphSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSwitchRow(
             { title: _('History Graph Breakdown'), tabs: 1 },
@@ -366,7 +366,7 @@ export default class Processors {
             },
             'processor-header-bars-color1',
             barsSection,
-            'rgba(29,172,214,1.0)'
+            'rgba(233,84,32,1.0)'
         );
         PrefsUtils.addSwitchRow(
             { title: _('Realtime Bar Breakdown'), tabs: 1 },
