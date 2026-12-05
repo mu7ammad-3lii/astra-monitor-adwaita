@@ -1,5 +1,19 @@
 # Astra Monitor
 
+> **Fork Notice:** This is a UI-refreshed fork of [AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor) by **Lju** (licensed under **GPL-3.0-or-later**).
+>
+> **What changed in this fork:**
+> - **Modern GNOME / Libadwaita UI**: Rounded section cards (`12px` radius, theme-adaptive dark/light surfaces), rounded clipped history graphs (`9px`–`10px` radius), cleaner upright typography, pill footer buttons, and flat inline Preferences controls with theme-adaptive sidebar selection.
+>
+> **Tested & Verified On:**
+> - **Ubuntu 26.04** with **GNOME Shell 50.1** (Wayland)
+> - Optional Ubuntu dependencies:
+>   ```bash
+>   sudo apt install gir1.2-gtop-2.0 nethogs iotop intel-gpu-tools
+>   # Optional: allow intel_gpu_top to read GPU counters without root
+>   sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top
+>   ```
+
 ## Table of Contents
 
 -   [Overview](#overview)
