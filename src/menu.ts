@@ -137,6 +137,21 @@ export default class MenuBase extends PopupMenu.PopupMenu {
 
             this.actor.hide();
         }
+
+        this.updateThemeClass();
+        Config.connect(this, 'changed::theme-style', this.updateThemeClass.bind(this));
+    }
+
+    private updateThemeClass() {
+        if(!this.grid) return;
+
+        if(Utils.themeStyle === 'light') {
+            this.grid.remove_style_class_name('astra-monitor-theme-dark');
+            this.grid.add_style_class_name('astra-monitor-theme-light');
+        } else {
+            this.grid.remove_style_class_name('astra-monitor-theme-light');
+            this.grid.add_style_class_name('astra-monitor-theme-dark');
+        }
     }
 
     static get arrowAlignement() {
@@ -350,8 +365,8 @@ export default class MenuBase extends PopupMenu.PopupMenu {
 
     get selectionStyle(): string {
         if(Utils.themeStyle === 'light')
-            return 'background-color:rgba(0,0,0,0.1);box-shadow: 0 0 2px rgba(255,255,255,0.2);border-radius:0.3em;';
-        return 'background-color:rgba(255,255,255,0.1);box-shadow: 0 0 2px rgba(0,0,0,0.2);border-radius:0.3em;';
+            return 'background-color:rgba(0,0,0,0.08);border-radius:8px;';
+        return 'background-color:rgba(255,255,255,0.12);border-radius:8px;';
     }
 
     addUtilityButtons(category?: string, addButtons?: (box: St.BoxLayout) => void) {

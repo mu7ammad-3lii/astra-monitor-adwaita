@@ -123,30 +123,19 @@ export default GObject.registerClass(
         }
 
         setupClipping(ctx: CairoContext, width: number, height: number, cornerRadius: number) {
-            if(this.mini) {
-                ctx.moveTo(cornerRadius, 0);
-                ctx.lineTo(width - cornerRadius, 0);
-                ctx.arc(
-                    width - cornerRadius,
-                    cornerRadius,
-                    cornerRadius,
-                    1.5 * Math.PI,
-                    2 * Math.PI
-                );
-                ctx.lineTo(width, height - cornerRadius);
-                ctx.arc(
-                    width - cornerRadius,
-                    height - cornerRadius,
-                    cornerRadius,
-                    0,
-                    0.5 * Math.PI
-                );
-                ctx.lineTo(cornerRadius, height);
-                ctx.arc(cornerRadius, height - cornerRadius, cornerRadius, 0.5 * Math.PI, Math.PI);
-                ctx.lineTo(0, cornerRadius);
-                ctx.arc(cornerRadius, cornerRadius, cornerRadius, Math.PI, 1.5 * Math.PI);
-                ctx.clip();
-            }
+            const radius = this.mini ? cornerRadius : Math.max(cornerRadius, 9);
+            if(radius <= 0) return;
+
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(width - radius, 0);
+            ctx.arc(width - radius, radius, radius, 1.5 * Math.PI, 2 * Math.PI);
+            ctx.lineTo(width, height - radius);
+            ctx.arc(width - radius, height - radius, radius, 0, 0.5 * Math.PI);
+            ctx.lineTo(radius, height);
+            ctx.arc(radius, height - radius, radius, 0.5 * Math.PI, Math.PI);
+            ctx.lineTo(0, radius);
+            ctx.arc(radius, radius, radius, Math.PI, 1.5 * Math.PI);
+            ctx.clip();
         }
 
         drawGraph(
