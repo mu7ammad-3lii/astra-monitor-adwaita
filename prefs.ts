@@ -134,26 +134,16 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
             this.utility = new Utility(this, window);
             this.about = new About(this);
 
-            const settings = new Gio.Settings({ schema: 'org.gnome.desktop.interface' });
-            const colorScheme = settings.get_string('color-scheme');
-
-            if(
-                colorScheme === 'prefer-dark' ||
-                (Gtk.Settings.get_default()?.gtkApplicationPreferDarkTheme ?? false) ||
-                Adw.StyleManager.get_default().dark
-            ) {
-                AstraMonitorPrefs.addCss(`
-                    .am-active {
-                        background-color: rgba(255, 255, 255, 0.1);
-                    }
-                `);
-            } else {
-                AstraMonitorPrefs.addCss(`
-                    .am-active {
-                        background-color: rgba(0, 0, 0, 0.1);
-                    }
-                `);
-            }
+            AstraMonitorPrefs.addCss(`
+                .am-active {
+                    background-color: alpha(currentColor, 0.12);
+                    border-radius: 8px;
+                    font-weight: 600;
+                }
+                .am-sidebar-group row {
+                    border-radius: 8px;
+                }
+            `);
             this.setupSidebar(navigation);
 
             Config.connect(this, 'changed', (_settings: Gio.Settings, key: string) => {
@@ -195,10 +185,11 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
 
         const welcomeGroup = new Adw.PreferencesGroup({
             hexpand: true,
-            marginTop: 0,
-            marginBottom: 0,
-            marginStart: 10,
-            marginEnd: 10,
+            marginTop: 6,
+            marginBottom: 4,
+            marginStart: 8,
+            marginEnd: 8,
+            cssClasses: ['am-sidebar-group'],
         });
         menu.add(welcomeGroup);
 
@@ -218,10 +209,11 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
 
         const generalGroup = new Adw.PreferencesGroup({
             hexpand: true,
-            marginTop: 0,
-            marginBottom: 0,
-            marginStart: 10,
-            marginEnd: 10,
+            marginTop: 4,
+            marginBottom: 4,
+            marginStart: 8,
+            marginEnd: 8,
+            cssClasses: ['am-sidebar-group'],
         });
         menu.add(generalGroup);
 
@@ -262,10 +254,11 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
 
         const monitorsGroup = new Adw.PreferencesGroup({
             hexpand: true,
-            marginTop: 0,
-            marginBottom: 0,
-            marginStart: 10,
-            marginEnd: 10,
+            marginTop: 4,
+            marginBottom: 4,
+            marginStart: 8,
+            marginEnd: 8,
+            cssClasses: ['am-sidebar-group'],
         });
         menu.add(monitorsGroup);
 
@@ -595,10 +588,11 @@ export default class AstraMonitorPrefs extends ExtensionPreferences {
 
         const aboutGroup = new Adw.PreferencesGroup({
             hexpand: true,
-            marginTop: 0,
-            marginBottom: 0,
-            marginStart: 10,
-            marginEnd: 10,
+            marginTop: 4,
+            marginBottom: 8,
+            marginStart: 8,
+            marginEnd: 8,
+            cssClasses: ['am-sidebar-group'],
         });
         menu.add(aboutGroup);
 

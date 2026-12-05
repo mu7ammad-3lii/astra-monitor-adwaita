@@ -164,6 +164,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
 
@@ -350,6 +352,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
             row.add_suffix(resetButton);
@@ -398,6 +402,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
             row.add_suffix(resetButton);
@@ -582,6 +588,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
             row.add_suffix(resetButton);
@@ -747,6 +755,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
             row.add_suffix(resetButton);
@@ -808,6 +818,8 @@ export default class PrefsUtils {
                 hexpand: false,
                 vexpand: false,
                 iconName: 'edit-undo-symbolic',
+                tooltipText: _('Reset'),
+                cssClasses: ['flat'],
                 sensitive: true,
             });
             resetButton.connect('clicked', () => {
@@ -849,7 +861,7 @@ export default class PrefsUtils {
 
         let buttonUp;
         if(index > 0) {
-            buttonUp = new Gtk.Button({ tooltipText: _('Move up') });
+            buttonUp = new Gtk.Button({ tooltipText: _('Move up'), cssClasses: ['flat'] });
 
             buttonUp.connect('clicked', () => {
                 const list = Config.get_json(config);
@@ -859,18 +871,18 @@ export default class PrefsUtils {
                 Config.set(config, JSON.stringify(list), 'string');
             });
         } else {
-            buttonUp = new Gtk.Button({ sensitive: false });
+            buttonUp = new Gtk.Button({ sensitive: false, cssClasses: ['flat'] });
             buttonUp.set_opacity(0.0);
         }
 
         const upImg = new Gtk.Image({ iconName: 'go-up-symbolic', pixelSize: 16 });
         buttonUp.set_child(upImg);
-        buttonUp.set_margin_top(10);
-        buttonUp.set_margin_bottom(10);
+        buttonUp.set_margin_top(6);
+        buttonUp.set_margin_bottom(6);
 
         let buttonDown;
         if(index < count - 1) {
-            buttonDown = new Gtk.Button({ tooltipText: _('Move down') });
+            buttonDown = new Gtk.Button({ tooltipText: _('Move down'), cssClasses: ['flat'] });
             buttonDown.connect('clicked', () => {
                 const list = Config.get_json(config);
                 const removed = list[index];
@@ -879,15 +891,15 @@ export default class PrefsUtils {
                 Config.set(config, JSON.stringify(list), 'string');
             });
         } else {
-            buttonDown = new Gtk.Button({ sensitive: false });
+            buttonDown = new Gtk.Button({ sensitive: false, cssClasses: ['flat'] });
             buttonDown.set_opacity(0.0);
         }
 
         const downImg = new Gtk.Image({ iconName: 'go-down-symbolic', pixelSize: 16 });
         buttonDown.set_child(downImg);
-        buttonDown.set_margin_start(10);
-        buttonDown.set_margin_top(10);
-        buttonDown.set_margin_bottom(10);
+        buttonDown.set_margin_start(4);
+        buttonDown.set_margin_top(6);
+        buttonDown.set_margin_bottom(6);
 
         row.add_suffix(buttonUp);
         row.add_suffix(buttonDown);
