@@ -1,464 +1,97 @@
 # Astra Monitor
 
-> **Fork Notice:** This is a UI-refreshed fork of [AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor) by **Lju** (licensed under **GPL-3.0-or-later**).
+> **Fork Notice:** UI-refreshed fork of [AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor) by **Lju** (GPL-3.0-or-later).
 >
-> **What changed in this fork:**
-> - **Modern GNOME / Libadwaita UI**: Rounded section cards (`12px` radius, theme-adaptive dark/light surfaces), rounded clipped history graphs (`9px`–`10px` radius), cleaner upright typography, pill footer buttons, and flat inline Preferences controls with theme-adaptive sidebar selection.
+> **What changed:** Modern GNOME/Libadwaita UI — rounded section cards (`12px`), rounded clipped history graphs, cleaner upright typography, pill footer buttons, and flat inline Preferences controls with theme-adaptive accents.
 >
-> **Tested & Verified On:**
-> - **Ubuntu 26.04** with **GNOME Shell 50.1** (Wayland)
-> - Optional Ubuntu dependencies:
->   ```bash
->   sudo apt install gir1.2-gtop-2.0 nethogs iotop intel-gpu-tools
->   # Optional: allow intel_gpu_top to read GPU counters without root
->   sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top
->   ```
+> **Tested on:** Ubuntu 26.04 with GNOME Shell 50.1 (Wayland).
+>
+> ```bash
+> sudo apt install gir1.2-gtop-2.0 nethogs iotop intel-gpu-tools
+> sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top   # optional: GPU counters without root
+> ```
 
-## Table of Contents
+A customizable, performance-focused monitoring extension for the GNOME top bar: CPU, GPU, RAM, disk, network, and sensors.
 
--   [Overview](#overview)
--   [Roadmap](#roadmap)
--   [Installation](#installation)
--   [Requirements](#requirements)
--   [Usage](#usage)
--   [Licensing](#licensing)
--   [Translations](#translations)
--   [Building and Testing](#building-and-testing)
--   [Contributing](#contributing)
--   [Donations](#donations)
--   [Acknowledgments](#acknowledgments)
--   [Star History](#star-history)
+- **Comprehensive monitoring** — detailed metrics in the top bar; hover any resource for deeper info.
+- **Customizable interface** — choose what to monitor and how it's displayed.
+- **Optimized performance** — resources are queried and rendered only when needed.
+- **Real-time updates** — preference changes apply instantly, no restart required.
 
-# Overview
+See [COMPARISON.md](./COMPARISON.md) for benchmarks vs similar projects.
 
-Astra Monitor is a cutting-edge, fully customizable, and performance-focused monitoring extension for GNOME's top bar. It's an all-in-one solution for those seeking to keep a close eye on their system's performance metrics, like CPU, GPU, RAM, disk usage, network statistics, and sensor readings. Currently in its early stages of development, Astra Monitor is constantly evolving with an eye towards future enhancements and additional features.
-
-### Key Features:
-
--   **Comprehensive Monitoring:** Track a wide array of system resources. Apart from the wide variety of resources to monitor in the top header bar, inside the menus you can find even more detailed information just by hovering over the resource you want to know more about.
--   **Customizable Interface:** Tailor the monitoring experience to suit your preferences. Choose what resources to monitor and how to display them. A lot of customization options are available.
--   **Optimized Performance:** Designed to be lightweight and efficient. Resources are only queried when needed. No polling. No wasted resources. Hidden components are not queried nor rendered.
--   **Effortless Real-Time Updates:** Changes made in the preferences panel are applied instantly, with no need to restart the extension or GNOME Shell. This feature ensures a seamless and interruption-free user experience, allowing for on-the-fly customization and monitoring adjustments.
-
-_**Check the [COMPARISON.md](./COMPARISON.md) file for a detailed comparative analysis of Astra Monitor features, performance and benchmarks vs similar projects within our domain.**_
-
-### Screenshots:
-
-#### Smoked Glass & Ubuntu Orange Menus
+### Screenshots
 
 <p align="center">
-    <img src="./screenshots/cpu-menu.png" height="420px" alt="CPU Menu" />
-    <img src="./screenshots/memory-menu.png" height="420px" alt="Memory Menu" />
-    <img src="./screenshots/storage-menu.png" height="420px" alt="Storage Menu" />
-    <img src="./screenshots/network-menu.png" height="420px" alt="Network Menu" />
+    <img src="./screenshots/cpu-menu.png" height="360px" alt="CPU Menu" />
+    <img src="./screenshots/memory-menu.png" height="360px" alt="Memory Menu" />
+    <img src="./screenshots/storage-menu.png" height="360px" alt="Storage Menu" />
+    <img src="./screenshots/network-menu.png" height="360px" alt="Network Menu" />
 </p>
 
-#### Detailed Hover Popups
+## Installation
 
-<p align="center">
-    <img src="./screenshots/cpu-info-popup.png" height="420px" alt="CPU Info Popup" />
-    <img src="./screenshots/memory-raw-popup.png" height="420px" alt="Memory Usage Raw Info Popup" />
-</p>
-
-# Roadmap
-
-As Astra Monitor is in beta stage of development, we have an ambitious roadmap planned:
-
-<table style="text-align:center" align="center">
-    <tr>
-        <th style="text-align:center" colspan="2">Beta<br>3/6</th>
-        <th style="text-align:center" colspan="2">Release<br>0/5</th>
-    </tr>
-    <tr>
-        <th style="text-align:center">~2026</th>
-        <th style="text-align:center">?</th>
-        <th style="text-align:center">?</th>
-    </tr>
-    <tr>
-        <td style="text-align:center">⌛<br>Help &amp; Doc</td>
-        <td style="text-align:center">🔲<br>Themes</td>
-        <td style="text-align:center">🔲<br>User Custom Commands</td>
-    </tr>
-    <tr>
-        <td style="text-align:center">🔲<br>Battery Monitoring</td>
-        <td style="text-align:center"></td>
-        <td style="text-align:center"></td>
-    </tr>
-    <tr>
-        <td style="text-align:center">🔲<br>Continuous Monitoring Mode</td>
-        <td style="text-align:center"></td>
-        <td style="text-align:center"></td>
-    </tr>
-</table>
-<br>
-
-To check our _**FULL Roadmap**_, including past releases, please refer to the [ROADMAP.md](./ROADMAP.md) file.
-
-Your feedback is invaluable in shaping Astra Monitor's development journey. Do you have any new features to suggest? We are very happy to receive suggestions. The best way to see new features become reality as quickly as possible is through direct contributions or donations. Donations will result in more development time dedicated to the project. If you would like to contribute, please refer to the contribution guidelines.
-
-# Installation
-
-Astra Monitor can be installed on any Linux distribution supporting GNOME version 45.0 or higher.
-
-### GNOME Extensions Manager
-
-Most distributions with GNOME support the installation of extensions directly from the GNOME Extensions website. Check if your distro already has the GNOME Extensions Manager app installed. If not, you can install it from your package manager / software center.
-
-### Using the GNOME Extensions Website
-
-Follow these simple steps:
-
-1. Visit the [GNOME Shell Extensions page](https://extensions.gnome.org/).
-2. Search for "Astra Monitor".
-3. Click on the extension and follow the on-screen instructions to install.
-
-### NixOS
-
-If you are using NixOS, you can install Astra Monitor adding the following to your `configuration.nix`:
+Requires GNOME 45+. Install via the **GNOME Extensions Manager**, the [GNOME Shell Extensions site](https://extensions.gnome.org/) (search "Astra Monitor"), or on NixOS:
 
 ```nix
-{ config, pkgs, ... }:
-
-{
-  environment.systemPackages = with pkgs; [
-    gnomeExtensions.astra-monitor
-  ];
-}
+environment.systemPackages = with pkgs; [ gnomeExtensions.astra-monitor ];
 ```
 
-# Requirements
+## Requirements
 
-Astra Monitor works out of the box with no additional dependencies. However, some optional dependencies can enhance the data displayed by the extension. These tools and the impact of their absence are clearly listed in the preferences panel of the extension.
+Works out of the box. Optional dependencies unlock extra data and are listed in Preferences.
 
-<p align="center">
-    <img src="./screenshots/screenshot13.jpg" width="600px" alt="Screenshot13" />
-</p>
+- **Libgtop** — alternative data source (`gir1.2-gtop-2.0` on Ubuntu; `libgtop2-devel`, `libgtop`, `libgtop-devel` elsewhere).
+- **Nethogs** — per-process network I/O. Allow via on-demand prompt or permanently:
+  ```bash
+  sudo setcap cap_net_admin,cap_net_raw=ep $(which nethogs)
+  ```
+- **AMD GPUs** — [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top).
+- **NVIDIA GPUs** — `nvidia-smi` (bundled with proprietary drivers).
+- **Intel GPUs** — basic data works via `i915`; install `intel-gpu-tools` and grant counters:
+  ```bash
+  sudo setcap cap_perfmon=ep $(which intel_gpu_top)
+  ```
+  _Limitations:_ `xe`-driver GPUs (Lunar Lake, Battlemage) unsupported; integrated-GPU memory is an estimate; discrete GPU memory/temp/power not yet shown.
 
-### Libgtop
+## Usage
 
-If you want to use Libgtop as a data source you may need to install the `libgtop` package. This package is not required for the extension to work, but it is recommended for a better experience.
+Configure everything from the GNOME Extensions tool — running or installed, no restart needed.
 
-Here is a non-exhaustive list of how to install `libgtop` on some popular Linux distributions:
+## Building & Testing
 
-#### Ubuntu/Debian
+Written in TypeScript using the [GNOME Shell Extension API](https://gjs.guide/). Install dependencies with `npm install` (or `yarn`).
 
-```bash
-sudo apt install gir1.2-gtop-2.0
-```
+Scripts (run from the repo root):
 
-#### Fedora
+| Script | Purpose |
+| --- | --- |
+| `./compile.sh` | Compile TypeScript into `dist/` |
+| `./schemas.sh` | Compile GSettings schemas |
+| `./i18n.sh` | Build translation files |
+| `./pack.sh` | Pack into a distributable zip |
+| `./test.sh` | Run in an isolated GNOME Shell test session |
+| `./ego.sh` | Build, pack, and validate for extensions.gnome.org |
 
-```bash
-sudo dnf install libgtop2-devel
-```
+## Translations
 
-#### Arch / Manjaro
+Available in English, German, Czech, and Russian. To add one: fork, edit/create `po/<lang>.po`, run `./i18n.sh`, test with `./test.sh` or `./pack.sh`, then open a PR.
 
-```bash
-sudo pacman -Syu libgtop
-```
+## Contributing
 
-#### openSUSE
+Bug reports, feature requests, and pull requests are welcome via GitHub.
 
-```bash
-sudo zypper install libgtop-devel
-```
+## Licensing
 
-#### NixOS
+GPL-3.0 — free to run, study, share, and modify.
 
-On NixOS, you may need to add the following to your `configuration.nix`:
+## Donations
 
-```nix
-environment.variables = {
-    GI_TYPELIB_PATH = "/run/current-system/sw/lib/girepository-1.0";
-};
-environment.systemPackages = with pkgs; [
-    libgtop
-];
-```
-
-### Nethogs
-
-Nethogs is an optional dependency for the extension. It is required to monitor network I/O activity of processes. If you want to use this feature, you may need to install `nethogs` package. Nethogs requires root access, which can be achieved in two ways:
-
-1. On-demand: Click the network top processes header to grant permission and start `nethogs` with elevated privileges for about 60 seconds.
-2. Always-on: Grant `nethogs` the necessary capabilities (`cap_net_admin` and `cap_net_raw=ep`) to run as a privileged service. The extension will automatically detect and use it in this configuration.
-
-Here's how to grant the necessary capabilities to `nethogs` on most distros:
-
-1. First, locate the `nethogs` binary:
-
-    ```bash
-    which nethogs
-    ```
-
-2. Grant the capabilities using `setcap`:
-
-    ```bash
-    sudo setcap cap_net_admin,cap_net_raw=ep $(which nethogs)
-    ```
-
-3. Verify the capabilities were set correctly:
-    ```bash
-    getcap $(which nethogs)
-    ```
-    You should see output similar to:
-    ```
-    /usr/sbin/nethogs = cap_net_admin,cap_net_raw=ep
-    ```
-
-_Note: The exact path to `nethogs` may vary depending on your system. Adjust the commands accordingly if `which nethogs` returns a different path._
-
-After granting these capabilities, open the network menu again: Astra Monitor will detect them and use `nethogs` without requiring elevated privileges each time.
-
-#### NixOS
-
-On NixOS, to grant the capabilities to `nethogs`, you may need to add the following to your `configuration.nix`:
-
-```nix
-environment.systemPackages = with pkgs; [
-    nethogs
-];
-
-security.wrappers = {
-    nethogs = {
-        source = "${pkgs.nethogs}/bin/nethogs";
-        capabilities = "cap_net_admin=ep cap_net_raw=ep";
-        owner = "root";
-        group = "root";
-        permissions = "u+rx,g+x,o+x";
-    };
-};
-```
-
-_Note: This is an example configuration and may vary depending on your specific NixOS setup. Adjust the configuration as needed for your system._
-
-### GPUs
-
-GPU monitoring is supported for AMD, NVIDIA and Intel GPUs.
-
-#### AMD GPUs
-
-For users with AMD GPUs (Discrete or Integrated), [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top) is required to enable monitoring.
-
-##### Ubuntu / Debian
-
-```bash
-sudo apt install amdgpu_top
-```
-
-##### Fedora
-
-```bash
-sudo dnf install amdgpu_top
-```
-
-##### Arch Linux / Manjaro
-
-```bash
-sudo pacman -S amdgpu_top
-```
-
-##### Rust (Cargo)
-
-If you have `cargo` installed, you can also install it via:
-
-```bash
-cargo install amdgpu_top
-```
-
-##### NixOS
-
-On NixOS, add `amdgpu_top` to your `configuration.nix`:
-
-```nix
-environment.systemPackages = with pkgs; [
-    amdgpu_top
-];
-```
-
-#### NVIDIA GPUs
-
-For NVIDIA GPUs, the `nvidia-smi` tool is required. This tool is typically included with the proprietary NVIDIA drivers.
-
-Please refer to the official documentation of your distribution for instructions on how to install the proprietary NVIDIA drivers.
-
-#### Intel GPUs
-
-Intel GPUs (Discrete or Integrated) using the `i915` driver work out of the box: their frequency and an estimate of their activity are read from the driver, and integrated GPUs also show the CPU package temperature, since they share the CPU die.
-
-For the full picture, install `intel_gpu_top` (part of `intel-gpu-tools`): it adds the activity of every engine (Render/3D, Video, Blitter...), the top processes with the memory they use and, on integrated GPUs, the memory usage and the power.
-
-##### Ubuntu / Debian
-
-```bash
-sudo apt install intel-gpu-tools
-```
-
-##### Fedora
-
-```bash
-sudo dnf install igt-gpu-tools
-```
-
-##### Arch Linux / Manjaro
-
-```bash
-sudo pacman -S intel-gpu-tools
-```
-
-##### Granting access to the GPU counters
-
-`intel_gpu_top` reads the performance counters of the GPU, which a normal user cannot access on most distros: without access it stops right away, Astra Monitor shows only the basic data described above, and the Welcome page of the preferences warns about it. To allow it, grant `intel_gpu_top` the `cap_perfmon` capability (Linux 5.8 or newer):
-
-1. Grant the capability using `setcap`:
-
-    ```bash
-    sudo setcap cap_perfmon=ep $(which intel_gpu_top)
-    ```
-
-2. Verify the capability was set correctly:
-    ```bash
-    getcap $(which intel_gpu_top)
-    ```
-    You should see output similar to:
-    ```
-    /usr/bin/intel_gpu_top cap_perfmon=ep
-    ```
-
-_Note: With this capability, any user who can run `intel_gpu_top` can read the performance counters of the system. A package update may replace the binary and drop the capability: in that case, run `setcap` again._
-
-_Note: Debian and Ubuntu restrict the performance counters further than other distros. On Ubuntu, `cap_perfmon` is enough with a kernel updated since November 2025; on Debian, with its default `kernel.perf_event_paranoid` value (3), it is not, and Astra Monitor keeps showing only the basic data._
-
-After granting the capability, disable and enable Astra Monitor again (or log out and back in) to restart `intel_gpu_top`.
-
-##### NixOS
-
-On NixOS, add `intel-gpu-tools` to your `configuration.nix` and grant the capability through a wrapper:
-
-```nix
-environment.systemPackages = with pkgs; [
-    intel-gpu-tools
-];
-
-security.wrappers = {
-    intel_gpu_top = {
-        source = "${pkgs.intel-gpu-tools}/bin/intel_gpu_top";
-        capabilities = "cap_perfmon=ep";
-        owner = "root";
-        group = "root";
-        permissions = "u+rx,g+x,o+x";
-    };
-};
-```
-
-_Note: This is an example configuration and may vary depending on your specific NixOS setup. Adjust the configuration as needed for your system._
-
-##### Limitations
-
--   GPUs using the newer `xe` driver (such as Lunar Lake and Battlemage) are not supported yet: `intel_gpu_top` does not support them, and they expose their data differently.
--   On integrated GPUs, the memory shown is the system memory used by the processes on the GPU. Buffers shared between processes are counted for each of them, so it can be higher than the actual usage.
--   On discrete GPUs, memory usage, temperature and power are not shown yet.
-
-# Usage
-
-Once installed, Astra Monitor can be accessed and configured directly from the GNOME extensions tool. You can customize what system resources to monitor and how the information is displayed, tailoring the experience to your need.
-
-# Licensing
-
-Astra Monitor is licensed under the GNU General Public License v3.0 (GPL-3.0), a widely used free software license that guarantees end users the freedom to run, study, share, and modify the software.
-
-# Translations
-
-Astra Monitor is currently available in English, German, Czech and Russian. If you would like to contribute with a translation, please refer to these guidelines:
-
-1. **Fork the repository:** Fork the repository and clone it to your local machine.
-2. **Create/Update the translation file:** Create or update the translation file for your language. Translation files are located in po folder. The file name is the language code (e.g. `it.po` for Italian). You can use Poedit to edit the translation files.
-3. **Compile the translation file:** Compile the translation file using the `./i18n.sh` script.
-4. **Test the translation:** Test the translation by running the extension with the `./test.sh` script or by packing it with the `./pack.sh` script and installing it.
-5. **Submit a pull request:** Submit a pull request with your changes.
-
-_NOTE: TypeScript compilation is required to generate JavaScript files from the source code. Be sure to have TypeScript installed or search online how to install it on your system._
-
-# Building and Testing
-
-Astra Monitor is written in TypeScript and uses the [GNOME Shell Extension API](https://gjs.guide/).
-
-You may run `npm install`, `yarn install` with Yarn or `nnpm install` using NNPM, to install all dependencies.
-
-Various scripts are provided to facilitate packing and testing of the extension. These scripts are located in the root directory of the project and can be run from there. They are used solely with the scope of facilitating my own development process. Feel free to use or modify them to suit your needs.
-
-### Scripts
-
--   **`test.sh`:** Compile, pack, install, and run the extension in an isolated GNOME Shell test session, allowing for easy testing without restarting your own GNOME Shell session. On GNOME Shell 49 and newer it uses `gnome-shell --devkit`; older versions use a Xephyr-backed nested Wayland session. It can be run with the following command:
-
-    ```
-    bash ./test.sh
-    ```
-
--   **`schemas.sh`:** This script compiles the schemas for the extension. It can be run with the following command:
-
-    ```
-    bash ./schemas.sh
-    ```
-
--   **`i18n.sh`:** This script creates the translations files for the extension. It can be run with the following command:
-
-    ```
-    bash ./i18n.sh
-    ```
-
--   **`pack.sh`:** This script packs the extension into a zip file ready for distribution or use. It automatically checks dependencies and compiles schemas. It can be run with the following command:
-
-    ```
-    bash ./pack.sh
-    ```
-
--   **`ego.sh`:** This script builds, packs, and validates the extension with `shexli`, matching the checks used for uploads to [extensions.gnome.org](https://extensions.gnome.org/upload/). It can be run with the following command:
-
-    ```
-    bash ./ego.sh
-    ```
-
--   **`compile.sh`:** This script compiles the TypeScript source code into JavaScript; the output is placed in the `dist` directory. It can be run with the following command:
-
-    ```
-    bash ./compile.sh
-    ```
-
-# Contributing
-
-Contributions to Astra Monitor are highly encouraged and appreciated. We welcome all forms of contributions, from bug reporting to feature suggestions, and direct code contributions. To contribute:
-
-1. **Report Bugs/Request Features:** Use the GitHub issues page to report bugs or suggest new features.
-2. **Code Contributions:** Feel free to make changes and submit a pull request.
-3. **Feedback:** Share your experience and suggestions to help improve Astra Monitor.
-
-Please refer to our contribution guidelines for more detailed instructions.
-
-# Donations
-
-Astra Monitor is a free and open-source project: we rely on the support of our community. Donations are a vital part of sustaining our project's growth and success. Your contributions enable us to dedicate more time to development and bring the community's most requested features to life.
-
-### How Your Donations Help
-
--   **More Development Time**: Donations allow our team to spend more time directly on project development, leading to quicker releases and updates.
--   **Community-Driven Features**: With additional resources, we can focus on implementing features most requested by our community.
--   **Enhanced Project Sustainability**: Your support helps us maintain the project in the long run, ensuring its continual improvement and relevance.
-
-### How to Donate
-
-You can donate through your preferred platform. Any amount is greatly appreciated and makes a significant impact.
-
-**Buy us [a coffee](https://www.buymeacoffee.com/astra.ext), and help us keep Astra Monitor alive and thriving!**
-
-**Become a [Patron](https://www.patreon.com/AstraExt) to support our project and more!**
-
-**Donate through [Ko-Fi](https://ko-fi.com/astraext), and help our community grow!**
+Support development via [Buy Me a Coffee](https://www.buymeacoffee.com/astra.ext), [Patreon](https://www.patreon.com/AstraExt), or [Ko-Fi](https://ko-fi.com/astraext).
 
 ## Acknowledgments
 
-Astra Monitor is a project inspired by the concepts of [iStat Menus](https://bjango.com/mac/istatmenus/) and [TopHat](https://github.com/fflewddur/tophat) by [Todd Kulesza](https://github.com/fflewddur), adapted and evolved for the GNOME environment. This extension is a tribute to the innovation in system monitoring tools and is driven by the passion and contributions of the open-source community.
+Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/) and [TopHat](https://github.com/fflewddur/tophat) by [Todd Kulesza](https://github.com/fflewddur).
 
 ## Star History
 
