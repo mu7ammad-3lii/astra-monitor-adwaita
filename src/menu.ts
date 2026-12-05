@@ -143,14 +143,16 @@ export default class MenuBase extends PopupMenu.PopupMenu {
     }
 
     private updateThemeClass() {
-        if(!this.grid) return;
-
         if(Utils.themeStyle === 'light') {
-            this.grid.remove_style_class_name('astra-monitor-theme-dark');
-            this.grid.add_style_class_name('astra-monitor-theme-light');
+            this.grid?.remove_style_class_name('astra-monitor-theme-dark');
+            this.grid?.add_style_class_name('astra-monitor-theme-light');
+            this.actor?.remove_style_class_name('astra-monitor-popup-menu-dark');
+            this.actor?.add_style_class_name('astra-monitor-popup-menu-light');
         } else {
-            this.grid.remove_style_class_name('astra-monitor-theme-light');
-            this.grid.add_style_class_name('astra-monitor-theme-dark');
+            this.grid?.remove_style_class_name('astra-monitor-theme-light');
+            this.grid?.add_style_class_name('astra-monitor-theme-dark');
+            this.actor?.remove_style_class_name('astra-monitor-popup-menu-light');
+            this.actor?.add_style_class_name('astra-monitor-popup-menu-dark');
         }
     }
 
@@ -365,8 +367,8 @@ export default class MenuBase extends PopupMenu.PopupMenu {
 
     get selectionStyle(): string {
         if(Utils.themeStyle === 'light')
-            return 'background-color:rgba(0,0,0,0.08);border-radius:8px;';
-        return 'background-color:rgba(255,255,255,0.12);border-radius:8px;';
+            return 'background-color:rgba(53,132,228,0.16);border:1px solid rgba(53,132,228,0.32);border-radius:8px;';
+        return 'background-color:rgba(53,132,228,0.24);border:1px solid rgba(98,160,234,0.36);border-radius:8px;';
     }
 
     addUtilityButtons(category?: string, addButtons?: (box: St.BoxLayout) => void) {
